@@ -1,0 +1,3 @@
+qid,source,type,question,options,answer_key,reference_answer,strand,sub_strand,grade,qtype,bloom,cross_strand,gold_ids,writer_id
+B001,nacca,open,Explain why ...,,,"Reference answer in two to four sentences",S3 Systems,S3.2,B9,explanation,understand,false,docid_c003|docid_c004,T1
+B002,nacca,mcq,Which ...,option A|option B|option C|option D,B,,S4 Forces and energy,S4.1,B9,definition,remember,false,docid_c010,T2

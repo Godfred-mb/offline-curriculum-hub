@@ -1,0 +1,17 @@
+# Copy to /etc/systemd/system/hub.service, replace <user>, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now hub.service
+[Unit]
+Description=Offline curriculum hub (web app)
+After=network-online.target llama.service
+Wants=network-online.target
+
+[Service]
+User=<user>
+WorkingDirectory=/home/<user>/offline-curriculum-hub
+# Set --phase alpha, beta or measure. Use measure only on the frozen version after Gate G4.
+ExecStart=/home/<user>/offline-curriculum-hub/.venv/bin/python hub/app.py --system MAIN --port 8000 --phase alpha
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

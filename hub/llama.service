@@ -1,0 +1,13 @@
+# Copy to /etc/systemd/system/llama.service, replace <user> and <model>.gguf, then enable it like hub.service.
+[Unit]
+Description=llama.cpp model server (local only)
+After=network.target
+
+[Service]
+User=<user>
+ExecStart=/home/<user>/llama.cpp/build/bin/llama-server -m /home/<user>/models/<model>.gguf --host 127.0.0.1 --port 8080 -c 4096 -np 4 -t 4
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

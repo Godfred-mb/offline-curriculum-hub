@@ -1,0 +1,16 @@
+file,field,type_unit,written_by,used_by_ml_as,kind
+hub/hub_log.sqlite,t,unix seconds,hub app,request time,S
+hub/hub_log.sqlite,phase,alpha|beta|measure,hub app,filter: only measure rows enter results,S
+hub/hub_log.sqlite,system,ladder rung name,hub app,group results by rung,S
+hub/hub_log.sqlite,model,generator name and file,hub app,model version check against versions.txt,S
+hub/hub_log.sqlite,seconds,seconds,hub app,response time (Table 4),S
+hub/hub_log.sqlite,tokens_out,count,hub app,tokens per second and energy per token,S
+hub/hub_log.sqlite,refused,0/1,hub app,refusal rate on the device,S
+hub/hub_log.sqlite,cited,list of passage IDs,hub app,retrieval check on the device (no question text),S
+05_experiments/logs/device_{system}_p{phones}.jsonl,"qid, phones, run, latency_s, energy_j, ok",mixed,08_device_bench.py,time and energy at 1 5 10 phones (Table 4),S
+meter_{system}.csv,"time_s, voltage_v, current_a",s V A,USB-C meter,joules per answer (Table 4),S
+08_device/field/health.csv,"temp_c, throttled_hex, load1, mem_used_mb",mixed,hub/health_log.py,throttling check and limitations,S
+02_data/human/items (form 08),see 07_docs/instruments/codebook.csv,mixed,teachers,test set 75% and dev set 25%,U+L
+02_data/human/ratings (form 07),see codebook,mixed,teachers,primary outcome (Tables 3 and 5),L
+02_data/human/relevance.csv (form 09),"qid, passage_id, relevance_0_2, rater_id",0-2,teachers,retrieval gold (Table S1),L
+02_data/human/lookup.csv (form 10),"qid, teacher_id, seconds, answer",mixed,teachers,rung L2 today's practice,U+L

@@ -1,0 +1,13 @@
+# Copy to /etc/systemd/system/hub-health.service, replace <user>, then enable it like hub.service.
+[Unit]
+Description=Hub health logger (temperature, throttling, load; no user data)
+
+[Service]
+User=<user>
+WorkingDirectory=/home/<user>/offline-curriculum-hub
+ExecStart=/home/<user>/offline-curriculum-hub/.venv/bin/python hub/health_log.py --out 08_device/field/health.csv --every 60
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+selection_set,n_dev_items,retriever,k,nacca_test_mcq_accuracy
+A (ARC dev),60,hybrid_ce,1,0.6613
+B10 (10% NaCCA dev),9,hybrid_ce,3,0.7581
+B25 (25% NaCCA dev),18,full,3,0.8387

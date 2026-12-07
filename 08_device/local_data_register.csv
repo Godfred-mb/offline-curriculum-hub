@@ -1,0 +1,11 @@
+dataset,kind,role,covered_by_consent,split_rule,feeds,date_decided
+Teacher-written items and model answers (form 08),U+L,test (75%) and dev (25%) only. No model training,CHECK consent1-5 and release7,strand-grouped 25/75 frozen before any run,Tables 3 and 6,
+Gold passages (form 09),L,retrieval gold for evaluation,CHECK,follows the item split,Table S1,
+Ratings (form 07),L,primary outcome,CHECK,follows the item split,Tables 3 and 5,
+Timed notes lookup (form 10),U+L,rung L2 answers and seconds,CHECK,test items only,Tables 3 and 5,
+Margin A1 and budget A2 (form 08 part A),decision values,null plan and go rule. Frozen in config.yaml before rating,CHECK,none,Table 5,
+Hub request log phase=measure,S,time and cost on the frozen version,no people data,none,Table 4,
+USB meter logs,S,joules per answer,no people data,none,Table 4,
+Health log,S,throttling check and limitations,no people data,none,Table 4 note,
+NaCCA notes,corpus,retrieval corpus only. Never training data,NaCCA written permission (CHECK),none,all rated systems,
+Alpha and beta hub logs (phase=alpha or beta),S,testing only. Never in results,not study data,none,Chapter 4 only,

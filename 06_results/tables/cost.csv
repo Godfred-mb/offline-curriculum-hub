@@ -1,0 +1,10 @@
+system,phones,n_runs,median_s,p95_s,within_budget,fail_rate,joules_per_answer,wh_per_1000_answers,battery_hours,ghs_per_1000_answers_hardware,ghs_per_1000_answers_energy
+L4_rebuilt,1,660,21.42,26.09,False,0.0,182.3,50.65,5.7,30.18,CHECK tariff
+L4_rebuilt,10,660,213.53,260.32,False,0.0273,182.4,50.67,5.7,30.18,CHECK tariff
+L4_rebuilt,5,660,106.66,128.04,False,0.0091,182.8,50.77,5.6,30.18,CHECK tariff
+L6_modern,1,660,60.85,74.66,False,0.003,520.8,144.67,5.7,30.18,CHECK tariff
+L6_modern,10,660,615.43,737.42,False,0.0288,522.7,145.19,5.7,30.18,CHECK tariff
+L6_modern,5,660,305.25,367.89,False,0.0152,522.5,145.13,5.7,30.18,CHECK tariff
+MAIN,1,660,38.87,47.08,False,0.0,332.1,92.26,5.7,30.18,CHECK tariff
+MAIN,10,660,395.13,473.54,False,0.0167,331.2,92.0,5.7,30.18,CHECK tariff
+MAIN,5,660,194.93,237.74,False,0.0121,333.1,92.53,5.7,30.18,CHECK tariff

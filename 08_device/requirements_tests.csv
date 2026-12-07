@@ -1,0 +1,12 @@
+req_id,requirement,target,test_id,evidence_file,result,date
+F1,Phone browser gets an answer with source passages,Works on at least 3 phone brands,A1,,,
+F2,Hub logs time system latency tokens and never question text,Every request logged,A10,,,
+F3,Hub refuses when evidence is weak,Refusal shown,A1,,,
+P1,Response time at 10 phones,p95 within teachers' budget (provisional 20 s),A2,,,
+P2,Answers under load,At least 99% of 1000 scripted queries answered and logged,A4,,,
+E1,Heat,CPU below 80 C through soak and 2-hour hot-room run,A4 A5,,,
+W1,Battery,Hub and router run at least 2 hours at 5 phones (CHECK),A7,,,
+W2,Power cut,App back within 3 minutes and no corrupt log,A6,,,
+S1,Privacy,No internet link and no question text or phone identifiers stored,A10,,,
+S2,Participants,No learner uses the hub,site checklist,,,
+C1,Cost,Cedis per hub and per 1000 answers reported,12_cost.py,,,

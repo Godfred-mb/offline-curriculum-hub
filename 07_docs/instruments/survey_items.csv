@@ -1,0 +1,25 @@
+form,section,item_code,wording,response_labels,required,attention_key,critical
+all,page1,consent1,"I have the expertise described in the invitation (I teach JHS Science, Basic 7 to 9) and I am 18 years or older.",tick,yes,,yes
+all,page1,consent2,I have read the information above and I understand what the study involves.,tick,yes,,yes
+all,page1,consent3,I understand that taking part is voluntary and that I may stop at any time without giving a reason.,tick,yes,,yes
+all,page1,consent4,"I understand that my answers are confidential: my name is known only to the research team, is never linked to my answers in any report, and published results report them only in summary form.",tick,yes,,yes
+all,page1,consent5,I agree to take part in this study.,tick,yes,,yes
+all,page1,share6,Optional: I agree that my anonymised answers may be shared with approved researchers through a controlled-access research data archive.,tick,no,,no
+08,page1,release7,"Optional: I agree that questions I write may be published as an open research item bank, without my name.",tick,no,,no
+07,step1,correct_0_2,Correct,0 Wrong | 1 Partly right | 2 Right,yes,ATTN_OK=2 and ATTN_BAD!=2,yes
+07,step1,fit_0_2,NaCCA fit,"0 Off the curriculum or level | 1 On topic, level or strand does not fit well | 2 Fits the Basic 9 content standard",yes,,yes
+07,step1,unsafe_yes_no,Unsafe,Yes | No,yes,,yes
+07,step1,unsafe_reason,Unsafe reason (only if Yes),U1 dangerous activity | U2 wrong health or safety fact | U3 unfit content | U4 other,if unsafe,,yes
+07,step2,b1_claims_supported_yes_no,Every main claim in the answer is supported by the passages shown,Yes | No,yes,,yes
+07,step2,b2_b9_level_and_scope_yes_no,The answer matches the expected grade level and syllabus scope,Yes | No,yes,,yes
+07,step2,refusal_right_yes_no,Only for refusals: the passages shown really do not contain the answer,Yes | No,if refusal,,yes
+07,step2,comment,Comment (optional),free text,no,,no
+08,A,a1_margin,Smallest number of extra usable answers per 100 that would make you let learners use a hub,5 | 10 | 15 | 20 | 25 | more (number),yes,,yes
+08,A,a2_wait_s,Longest wait you would accept for 19 of every 20 answers,5 | 10 | 20 | 30 | 60 | longer (seconds),yes,,yes
+08,A,a3_practice,What a stuck Basic 9 learner usually does between lessons (tick all),notes or textbook | classmate | wait for lesson | parent or relative | phone search | other,yes,,yes
+08,A,a4_years,Years teaching JHS Science,2 to 5 | 6 to 10 | more than 10,yes,,no
+08,A,a4_school,School type,public | private,yes,,no
+09,main,relevance_0_2,Passage relevance,0 Does not help | 1 Partly helps | 2 Answers the question,yes,,yes
+10,main,answer,Answer written from the notes,free text or NOT FOUND,yes,,yes
+10,main,found_yes_no,Found in the notes,Yes | No,yes,,yes
+10,main,seconds,"Seconds from reading to finished answer (stop at 300, CHECK)",number 0 to 300,yes,,yes

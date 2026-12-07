@@ -1,0 +1,26 @@
+file,column,type,range,notes
+raters.csv,rater_id,text,R1..R9,"Rater code, never a name"
+raters.csv,consent1,0/1,1 required,Rule 0: all five must be 1
+raters.csv,consent2,0/1,1 required,Rule 0: all five must be 1
+raters.csv,consent3,0/1,1 required,Rule 0: all five must be 1
+raters.csv,consent4,0/1,1 required,Rule 0: all five must be 1
+raters.csv,consent5,0/1,1 required,Rule 0: all five must be 1
+raters.csv,share6,0/1,optional,Tier 2 sharing flag. Never drops a rater
+raters.csv,years_teaching_band,category,2-5 | 6-10 | 10+,
+raters.csv,school_type,category,public | private,
+ratings.csv,rater_id,text,,As in raters.csv
+ratings.csv,item_code,text,X00000..,Blind code. ATTN_OK and ATTN_BAD are attention items
+ratings.csv,correct_0_2,int,"0,1,2",Primary outcome part. Not reverse-scored
+ratings.csv,fit_0_2,int,"0,1,2",Primary outcome part. Not reverse-scored
+ratings.csv,unsafe_yes_no,yes/no,,
+ratings.csv,unsafe_reason,category,U1..U4,
+ratings.csv,b1_claims_supported_yes_no,yes/no,,Baseline item (supported claims)
+ratings.csv,b2_b9_level_and_scope_yes_no,yes/no,,Baseline item (curriculum alignment)
+ratings.csv,refusal_right_yes_no,yes/no/blank,,Only for refusals
+ratings.csv,comment,text,,
+ratings.csv,seconds_on_item,number,,"From the form tool, for the integrity report"
+ratings.csv,submitted_at,ISO datetime,,"From the form tool, for the integrity report"
+items.csv,see 07_docs/templates/items_template.csv,,,Form 08 export
+lookup.csv,"qid, teacher_id, seconds, answer",,seconds 0 to 300,Form 10 export
+relevance.csv,"qid, passage_id, relevance_0_2, rater_id",,"0,1,2",Form 09 export. Gold for Recall@k = score 2
+form08_partA.csv,"rater_id, a1_margin, a2_wait_s, a3_practice, a4_years, a4_school",,,Margin and budget go to config.yaml before rating

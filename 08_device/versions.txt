@@ -1,0 +1,7 @@
+os_release=
+kernel=
+firmware=
+llama_cpp_commit=
+model_files_sha256=
+python=
+requirements_lock=
