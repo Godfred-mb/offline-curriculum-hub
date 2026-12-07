@@ -1,5 +1,0 @@
-check,value,pass_rule,pass
-planted 10-point gain detected (raw alpha),0.787,>= 0.80,False
-planted gain detected at strictest Holm step,0.569,report,
-"MCQ accuracy, main system",0.8548,,
-"MCQ accuracy, degraded copy (off-strand passages)",0.4677,lower than main,True

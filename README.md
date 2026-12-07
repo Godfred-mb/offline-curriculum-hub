@@ -18,6 +18,13 @@ python -m pytest -q
 Every demo table and figure says **SYNTHETIC DEMO DATA - not a result**. Delete demo outputs before the real run:
 `python 04_src/clean_outputs.py --yes`, then set `mode: real` in `03_configs/config.yaml`.
 
+## Run it on Kaggle
+
+The demo has been run end to end on Kaggle (CPU, internet off): see [`offline-notebook.ipynb`](offline-notebook.ipynb).
+The notebook reads the testbed from the Kaggle dataset `godfredboakyemensah/offline-curriculum-hub`, copies it to
+`/kaggle/working`, runs `bash run_demo.sh` and `python -m pytest -q`, and shows the demo tables and figures.
+GPU runs for the real models use Kaggle Notebooks within the weekly GPU quota.
+
 ## Step table
 
 | Step | Script | Output | Feeds |
@@ -42,7 +49,7 @@ Every demo table and figure says **SYNTHETIC DEMO DATA - not a result**. Delete 
 Hub and device records: `hub/` holds the app, the health logger, the systemd services and `setup_pi.sh`. `08_device/` holds the
 parts list, requirement-to-test table, build log, versions, defect log and field checks. Method: Appendix B, Part 2. Numbers: Appendix B, Part 1.
 
-Owners (CHECK): Godfred (steps 4, 5, 9, 10, scorer, stats, L4 reference), Nana Kwame (step 8, hub/), Hope (steps 1 to 3, retrieval metrics, transfer), Jonathan (steps 6, 7, 13, teacher panel).
+Owners: Godfred (steps 4, 5, 9, 10, scorer, stats, L4 reference), Nana Kwame (step 8, hub/), Hope (steps 1 to 3, retrieval metrics, transfer), Jonathan (steps 6, 7, 13, teacher panel).
 
 ## Rules
 

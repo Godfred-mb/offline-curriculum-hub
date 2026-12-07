@@ -1,5 +1,5 @@
-# Real models and data (Colab GPU or laptop). Install only when you leave demo mode.
+# Real models and data (Kaggle GPU or laptop). Install only when you leave demo mode.
 sentence-transformers>=3.0     # BGE-M3 embedder and MiniLM cross-encoder
-transformers>=4.44             # optional: run a generator on a Colab GPU
+transformers>=4.44             # optional: run a generator on a Kaggle GPU
 torch>=2.2                     # pulled in by the two above
 pyarrow>=15.0                  # read ARC parquet files

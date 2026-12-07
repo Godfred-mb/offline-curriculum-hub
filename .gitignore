@@ -28,3 +28,11 @@ __pycache__/
 .pytest_cache/
 release/SHA256SUMS.txt
 release/RELEASE_CHECKLIST.md
+
+# Demo outputs: regenerate with run_demo.sh, never commit
+05_experiments/logs/*
+!05_experiments/logs/.keep
+06_results/tables/*
+!06_results/tables/.keep
+06_results/figures/*
+!06_results/figures/.keep

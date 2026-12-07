@@ -1,8 +1,0 @@
-system,n,accuracy,unparsed
-L3_no_retrieval,140,0.4714,0.0
-L4_rebuilt,140,0.5714,0.0
-L5a_dense,140,0.6786,0.0
-L5b_hybrid,140,0.6786,0.0
-L5c_hybrid_ce,140,0.6786,0.0
-L6_modern,140,0.7143,0.0
-MAIN,140,0.6786,0.0
