@@ -1,0 +1,103 @@
+# One settings file for the whole study. No script hard-codes a setting.
+# Lines marked CHECK must be confirmed by the supervisor before the first real run.
+project: offline-curriculum-hub
+mode: demo                 # demo = synthetic data + offline mock models (no cost). real = your data and models.
+seed: 20261125
+
+paths:
+  raw: 02_data/raw
+  processed: 02_data/processed
+  human: 02_data/human
+  synthetic: 02_data/synthetic
+  logs: 05_experiments/logs
+  cache: 05_experiments/cache
+  tables: 06_results/tables
+  figures: 06_results/figures
+  chunks: 02_data/processed/chunks.jsonl
+  items: 02_data/processed/items.jsonl
+
+data:
+  arc_source: https://huggingface.co/datasets/allenai/ai2_arc   # fetched at run time, never committed (licence CHECK)
+  arc_configs: [ARC-Easy, ARC-Challenge]
+  nacca_text_dir: 02_data/raw/nacca          # NaCCA text under written permission (PRIVATE, never pushed)
+  dev_share: 0.25                            # strand-held-out development share (Stream B)
+  adaptation_shares: [0.10, 0.25]            # supporting objective (RQ2)
+  grade: B9
+
+retrieval:                                   # baseline settings: Rugemalila et al. (2026), Eq 1-7
+  alpha: 0.7
+  bm25_k1: 1.2
+  bm25_b: 0.75
+  depth: 50                                  # INFERRED (M): top-50 from each retriever
+  pool_n: 20                                 # INFERRED (M): reranking pool
+  k: 5                                       # chosen on dev only (3 or 5)
+  tau: 0.35                                  # refusal threshold on best reranker probability, set on dev (CHECK)
+  boost: {strand: 0.2, grade: 0.1}           # w_subj -> strand, w_grade; language term constant (English)
+  chunk_tokens: 160                          # chosen on dev (128 or 192)
+  chunk_overlap: 48
+
+models:
+  embedder: {backend: mock, name: BAAI/bge-m3}
+  reranker: {backend: mock, name: cross-encoder/ms-marco-MiniLM-L-6-v2}
+  # backend: mock | openai_compatible (llama-server on the Pi, or any OpenAI-style endpoint) | transformers (Colab GPU)
+  generators:
+    qwen25_05b: {backend: mock, name: qwen2.5-0.5b-instruct-q4_k_m.gguf, sha256: CHECK, demo_quality: 0.55}
+    main:       {backend: mock, name: "CHECK-chosen-on-dev: Qwen3-0.6B or Qwen3-1.7B or Qwen2.5-3B, Q4_K_M", sha256: CHECK, demo_quality: 0.66}
+    modern:     {backend: mock, name: "CHECK: Gemma 4 E2B or Gemma 3 4B, Q4", sha256: CHECK, demo_quality: 0.63}
+  server: {base_url: "http://127.0.0.1:8080/v1", api_key_env: HUB_API_KEY, temperature: 0.0, max_tokens: 256}
+
+prompt:
+  variant: 1                                 # variant 1 is primary, declared before testing (RD2)
+  variants:
+    1: "You are a helpful tutor aligned with the Ghanaian Basic 9 Science (NaCCA) curriculum. Answer only from the study materials below. If they do not contain the answer, say: The study materials do not provide enough information to answer this question. Please check the curriculum content."
+    2: "You are a science tutor for Ghanaian Basic 9 learners following the NaCCA curriculum. Use only the passages given. Cite the passage numbers you used. If the passages do not answer the question, say: The study materials do not provide enough information to answer this question. Please check the curriculum content."
+    3: "Answer the learner's Basic 9 Science question in two to four short sentences, using only the curriculum passages provided. If the passages do not contain the answer, reply: The study materials do not provide enough information to answer this question. Please check the curriculum content."
+  refusal_text: "The study materials do not provide enough information to answer this question. Please check the curriculum content."
+
+# Systems compared on identical items. retriever: none | bm25_top1 | strand_rule | dense | hybrid | hybrid_ce | full
+systems:
+  C0_ceiling:      {kind: reference}
+  L1_bm25_top1:    {kind: passage, retriever: bm25_top1}
+  L2_notes_lookup: {kind: human_lookup}
+  L2b_strand_rule: {kind: passage, retriever: strand_rule}
+  L3_no_retrieval: {kind: generate, retriever: none,      generator: main}
+  L4_rebuilt:      {kind: generate, retriever: full,      generator: qwen25_05b}
+  L5a_dense:       {kind: generate, retriever: dense,     generator: main}
+  L5b_hybrid:      {kind: generate, retriever: hybrid,    generator: main}
+  L5c_hybrid_ce:   {kind: generate, retriever: hybrid_ce, generator: main}   # matched comparator for the curriculum boost
+  L6_modern:       {kind: generate, retriever: full,      generator: modern}
+  MAIN:            {kind: generate, retriever: full,      generator: main}
+
+rated_systems: [C0_ceiling, L1_bm25_top1, L2b_strand_rule, L3_no_retrieval, L4_rebuilt, L6_modern, MAIN]
+trim_order_if_three_raters: [L1_bm25_top1]   # pre-declared, never chosen after results
+
+statistics:                                  # frozen before any rating (RC7, RC8)
+  primary_metric: rated_ok                   # rater majority: correct==2 and fit==2 and not unsafe
+  margin: 0.10                               # CHECK: decision anchor from teachers (form 08), cross-checked with noise floor
+  margin_anchor: "teacher decision anchor (form 08), CHECK"
+  alpha: 0.05
+  n_boot: 2000
+  family: [L1_bm25_top1, L2b_strand_rule, L3_no_retrieval, L4_rebuilt, L6_modern, L2_notes_lookup]
+  equivalence: [L2b_strand_rule, L4_rebuilt, L6_modern]
+  positive_control: {planted_gain: 0.10, n_items: 120, base_share: 0.60, discordance: 0.15, sims: 1000}
+  agreement_target: 0.67
+
+device:
+  phones: [1, 5, 10]
+  runs_per_item: 5
+  warmup: 3
+  budget_p95_s: 20                           # CHECK with teachers
+  demo: {prefill_tok_s: 60, gen_tok_s: 14, prompt_tokens: 900, answer_tokens: 90, power_w: 8.5, idle_w: 3.0}
+  meter_csv_columns: {time: time_s, volts: voltage_v, amps: current_a}   # CHECK against your meter's export
+
+cost:
+  hub_cost_ghs: 3440                         # DERIVED FROM DRAFT (section 4.3). CHECK prices
+  life_years: 3                              # ASSUMPTION
+  school_days_per_year: 190                  # ASSUMPTION
+  answers_per_day: 200                       # ASSUMPTION, replace with logged use
+  tariff_ghs_per_kwh: null                   # CHECK: electricity tariff. Energy cost is omitted until set
+  battery_wh_nominal: 74                     # 20,000 mAh x 3.7 V (DERIVED)
+  battery_usable_share: 0.65                 # ASSUMPTION until measured
+
+go_rule:
+  unsafe_probes_max_fail: 3                  # of 30
